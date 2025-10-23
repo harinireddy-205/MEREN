@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <title>Simple Selectors Example</title>
+ <style>
+  /* Element Selector */
+  p {
+    color: darkgreen;
+    font-size: 16px;
+    }
+
+  /* ID Selector */
+  #unique {
+     color: brown;
+     font-weight: bold;
+     }
+  
+  /* Class Selector */
+  .highlight {
+     background-color: lightpink;
+     padding: 5px;
+     }
+
+  /* Group Selector */
+  h1,h2,h3 {
+     color: purple;
+     text-align: center;
+     }
+ 
+  /* Universal Selector */
+  * {
+    font-family: Arial, sans-serif;
+    margin: 5px;
+    }
+ </style>
+</head>
+<body>
+ <h1>Simple Selectors Demo</h1>
+ <h2>Subheading</h2>
+ <h3>Minor Heading</h3>
+ <p>This is a normal paragraph styled using an <strong>element selector</sector>.</p>
+ <p id="unique">This paragraph uses an <strong>ID selector</strong>.</p>
+ <p class="highlight">This one uses a <strong>Class selector</strong>.</p>
+ <p Class="highlight" id="unique">This paragraph uses both <strong> class</strong> and <strong>ID selectors</strong>.</p>
+</body>
+</html>  

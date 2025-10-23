@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Us Page</title>
+    <script type="text/javascript">
+        function validation() {
+            var nm = document.getElementById("name_id").value.trim();
+            var em = document.getElementById("email_id").value.trim();
+            var ph = document.getElementById("phone_id").value.trim();
+
+            if (nm === "" || em === "" || ph === "") {
+                alert("Please enter all fields.");
+                return false;
+            }
+
+            if (nm.length < 4) {
+                alert("Name should be at least 4 characters long.");
+                return false;
+            }
+
+            var emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+            if (!emailRegex.test(em)) {
+                alert("Enter a valid Email ID.");
+                return false;
+            }
+
+            var phoneRegex = /^[0-9]{10}$/;
+            if (!phoneRegex.test(ph)) {
+                alert("Enter a valid 10-digit Phone Number.");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <form onSubmit="return validation()" action="registration_app.php" method="POST">
+        <table align="center">
+            <tr>
+                <td colspan="2"><h2>Contact Us</h2></td>
+            </tr>
+            <tr>
+                <td>Name</td>
+                <td><input type="text" name="name" id="name_id" /></td>
+            </tr>
+            <tr>
+                <td>Email ID</td>
+                <td><input type="text" name="email" id="email_id" /></td>
+            </tr>
+            <tr>
+                <td>Phone Number</td>
+                <td><input type="text" name="phone" id="phone_id" /></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>
+                    <input type="submit" value="SUBMIT" />
+                    <input type="reset" value="CLEAR" />
+                </td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>

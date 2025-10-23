@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Different Ways to Display Output in JavaScript</title>
+</head>
+<body>
+  <h2>Different Ways to Display Output in JavaScript</h2>
+  
+  <!-- Output area for innerHTML -->
+  <p id="output1"></p>
+
+  <script>
+   //Using alert()
+   alert("This is output using alert()");
+
+  //Using console.log()
+    console.log("This is output using console.log()");
+
+    //Using document.write()
+    document.write("<b>This is output using document.write()</b><br>");
+
+    //Using innerHTML (displaying inside an HTML element)
+    document.getElementById("output1").innerHTML = "This is output using innerHTML";
+
+    //Using window.prompt() (for input/output)
+    let name = prompt("Enter your name:");
+    document.write("Hello, " + name + "! (Displayed using document.write after prompt)<br>");
+
+    //Using window.confirm() (shows message and waits for OK/Cancel)
+    let response = confirm("Do you like JavaScript?");
+    if (response) {
+      document.write("You clicked OK!<br>");
+    } else {
+      document.write("You clicked Cancel!<br>");
+    }
+  </script>
+</body>
+</html>

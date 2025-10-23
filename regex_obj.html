@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Regex Object Properties and Methods Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    pre { background: #f0f0f0; padding: 10px; border-radius: 5px; }
+  </style>
+  <script>
+    function regexDemo() {
+      // The string to search
+      const text = "Apple and apricot are amazing fruits.";
+
+      // Create a regex object to find words starting with 'a' (case-insensitive)
+      const regex = /a\w*/gi;
+
+      // Display regex properties
+      let output = `<h3>Regex Object Properties</h3>`;
+      output += `<b>Source:</b> ${regex.source} <br>`; // pattern string without flags
+      output += `<b>Flags:</b> ${regex.flags} <br>`; // e.g. 'gi'
+
+      // Using regex.test() - returns true if there is a match
+      output += `<h3>Using regex.test()</h3>`;
+      output += `Does the text contain words starting with 'a'? `;
+      output += regex.test(text) ? "Yes" : "No";
+      output += "<br><br>";
+
+      // Using regex.exec() - returns the first match object (or null)
+      output += `<h3>Using regex.exec()</h3>`;
+      let match = regex.exec(text);
+      if (match) {
+        output += `First match: "${match[0]}" at index ${match.index}<br>`;
+      } else {
+        output += "No match found.<br>";
+      }
+
+      // Using a loop with exec() to find all matches
+      output += `<h3>All matches using regex.exec() loop</h3>`;
+      regex.lastIndex = 0; // reset regex state for global search
+      let allMatches = [];
+      while ((match = regex.exec(text)) !== null) {
+        allMatches.push(`"${match[0]}" at index ${match.index}`);
+      }
+      output += allMatches.length > 0 ? allMatches.join("<br>") : "No matches found.";
+      output += "<br><br>";
+
+      // Using String.match() method (returns all matches)
+      output += `<h3>Using String.match()</h3>`;
+      const matches = text.match(regex);
+      output += matches ? `Matches: ${matches.join(", ")}` : "No matches found.";
+
+      // Display output
+      document.getElementById("result").innerHTML = output;
+    }
+  </script>
+</head>
+<body onload="regexDemo()">
+  <h2>Regex Object Properties and Methods Demo</h2>
+  <p>Text to search: <em>"Apple and apricot are amazing fruits."</em></p>
+  <div id="result" style="margin-top: 20px;"></div>
+</body>
+</html>
